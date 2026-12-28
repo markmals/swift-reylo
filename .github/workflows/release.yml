@@ -60,8 +60,9 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-            # GRDB compiles against SQLite's header, which the image does not carry.
-            - run: apt-get update && apt-get install --yes libsqlite3-dev
+            # GRDB compiles against SQLite's header, and mise-action downloads mise with curl; the
+            # image carries neither.
+            - run: apt-get update && apt-get install --yes libsqlite3-dev curl
             - uses: jdx/mise-action@v5
               with:
                   install: false
