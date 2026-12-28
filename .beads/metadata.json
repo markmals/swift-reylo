@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "swift_reylo",
+  "project_id": "4c33116c-e3c1-405a-a114-e15ab5fc3d62"
+}
