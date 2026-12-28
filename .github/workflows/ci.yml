@@ -53,8 +53,9 @@ jobs:
             # refuses to read another user's repository unless it is marked safe.
             # `swift-verify-consumer` lists the checkout's files with Git.
             - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-            # GRDB compiles against SQLite's header, which the image does not carry.
-            - run: apt-get update && apt-get install --yes libsqlite3-dev
+            # GRDB compiles against SQLite's header, and mise-action downloads mise with curl; the
+            # image carries neither.
+            - run: apt-get update && apt-get install --yes libsqlite3-dev curl
             - uses: jdx/mise-action@v5
               with:
                   install: false
