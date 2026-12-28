@@ -10,7 +10,7 @@ Add the package and GRDB to a `Package.swift` manifest:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/markmals/swift-reylo.git", from: "0.0.0"),
+    .package(url: "https://github.com/markmals/swift-reylo.git", from: "0.1.0"),
     .package(url: "https://github.com/groue/GRDB.swift.git", "7.12.1"..<"8.0.0"),
 ],
 ```
