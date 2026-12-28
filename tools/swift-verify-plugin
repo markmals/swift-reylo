@@ -1,0 +1,307 @@
+#!/usr/bin/env swift
+import Foundation
+
+// Proves how `ReyloPlugin` behaves in a real build, which unit tests cannot see: what reruns the
+// generator, what a broken query or schema prints, and what the build leaves alone. Run it from
+// the package root as `swift-verify-plugin`, with `tools/` on PATH (`mise run test:plugin` does).
+//
+// It writes a small package in a scratch directory that depends on this working tree by path and
+// applies the plugin to one target, then builds it after each edit below and checks the outcome.
+// Nothing is written to the working tree.
+
+struct Failure: Error, CustomStringConvertible {
+    let description: String
+}
+
+struct Build {
+    let succeeded: Bool
+    let output: String
+    /// Whether the build ran the generator, which rewrites Reylo's request on every run.
+    let regenerated: Bool
+}
+
+let files = FileManager.default
+let root = URL(fileURLWithPath: files.currentDirectoryPath)
+let scratch = files.temporaryDirectory.appending(path: "verify-plugin-\(UUID().uuidString)")
+let package = scratch.appending(path: "app")
+let target = package.appending(path: "Sources/App")
+var checks = 0
+
+func write(_ text: String, to path: String) throws {
+    let url = package.appending(path: path)
+    try files.createDirectory(
+        at: url.deletingLastPathComponent(),
+        withIntermediateDirectories: true
+    )
+    try Data(text.utf8).write(to: url)
+}
+
+func remove(_ path: String) throws {
+    try files.removeItem(at: package.appending(path: path))
+}
+
+func requestDate() -> Date? {
+    let request = package.appending(
+        path: ".build/plugins/outputs/app/App/destination/ReyloPlugin/scratch/request.json"
+    )
+    return try? files.attributesOfItem(atPath: request.path)[.modificationDate] as? Date
+}
+
+func build() throws -> Build {
+    let before = requestDate()
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+    process.arguments = ["swift", "build", "--package-path", package.path, "--target", "App"]
+    var environment = ProcessInfo.processInfo.environment
+    environment["TMPDIR"] = scratch.appending(path: "tmp").path
+    process.environment = environment
+    let output = scratch.appending(path: "build.log")
+    files.createFile(atPath: output.path, contents: nil)
+    let log = try FileHandle(forWritingTo: output)
+    process.standardOutput = log
+    process.standardError = log
+    try process.run()
+    process.waitUntilExit()
+    try log.close()
+    return Build(
+        succeeded: process.terminationStatus == 0,
+        output: try String(contentsOf: output, encoding: .utf8),
+        regenerated: requestDate().map { $0 != before } ?? false
+    )
+}
+
+/// Builds and requires `expectation` of the outcome, printing the build's output if it fails.
+func expect(_ summary: String, _ expectation: (Build) -> Bool) throws {
+    let result = try build()
+    guard expectation(result) else {
+        throw Failure(
+            description: "\(summary): not as expected. The build printed:\n\(result.output)"
+        )
+    }
+    checks += 1
+    print("verify-plugin: \(summary)")
+}
+
+/// Builds the target for iOS devices with Xcode: the plugin's tools must be built for, and run
+/// on, the Mac, and none of them may land among the iOS products.
+func buildForIOS() throws {
+    let derivedData = scratch.appending(path: "xcode")
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+    process.arguments = [
+        "xcodebuild", "build", "-quiet", "-scheme", "app", "-destination", "generic/platform=iOS",
+        "-derivedDataPath", derivedData.path,
+    ]
+    process.currentDirectoryURL = package
+    let log = scratch.appending(path: "xcodebuild.log")
+    files.createFile(atPath: log.path, contents: nil)
+    let handle = try FileHandle(forWritingTo: log)
+    process.standardOutput = handle
+    process.standardError = handle
+    try process.run()
+    process.waitUntilExit()
+    try handle.close()
+    guard process.terminationStatus == 0 else {
+        let output = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
+        throw Failure(description: "the iOS build failed:\n\(output)")
+    }
+    let products = derivedData.appending(path: "Build/Products")
+    let host = products.appending(path: "Debug/ReyloCodegen")
+    guard files.isExecutableFile(atPath: host.path) else {
+        throw Failure(description: "the generator was not built for the Mac at \(host.path)")
+    }
+    let device = try files.subpathsOfDirectory(
+        atPath: products.appending(path: "Debug-iphoneos").path
+    )
+    let tools = device.filter {
+        let name = URL(fileURLWithPath: $0).lastPathComponent
+        return name.hasPrefix("ReyloCodegen") || name == "reylo"
+    }
+    guard tools.isEmpty else {
+        throw Failure(description: "the iOS products include the plugin's tools: \(tools)")
+    }
+    checks += 1
+    print("verify-plugin: an iOS build runs the generator on the Mac and ships neither tool")
+}
+
+func generated() throws -> String {
+    let url = package.appending(
+        path: ".build/plugins/outputs/app/App/destination/ReyloPlugin/ReyloQueries.swift"
+    )
+    return try String(contentsOf: url, encoding: .utf8)
+}
+
+func sourceListing() throws -> [String] {
+    try files.subpathsOfDirectory(atPath: target.path).sorted()
+}
+
+func verify() throws {
+    try files.createDirectory(at: scratch.appending(path: "tmp"), withIntermediateDirectories: true)
+    try write(
+        """
+        // swift-tools-version: 6.4
+        import PackageDescription
+
+        let package = Package(
+            name: "app",
+            platforms: [.macOS(.v14), .iOS(.v17)],
+            products: [.library(name: "App", targets: ["App"])],
+            dependencies: [
+                .package(path: "\(root.path)"),
+                .package(url: "https://github.com/groue/GRDB.swift.git", from: "7.12.1"),
+            ],
+            targets: [
+                .target(
+                    name: "App",
+                    dependencies: [
+                        .product(name: "Reylo", package: "swift-reylo"),
+                        .product(name: "GRDB", package: "GRDB.swift"),
+                    ],
+                    exclude: ["Queries", "Schema"],
+                    plugins: [.plugin(name: "ReyloPlugin", package: "swift-reylo")]
+                )
+            ],
+            swiftLanguageModes: [.v6]
+        )
+        """,
+        to: "Package.swift"
+    )
+    try write(#"{"schema": ["Schema"], "queries": ["Queries"]}"#, to: "Sources/App/reylo.json")
+    try write(
+        "CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, note TEXT);\n",
+        to: "Sources/App/Schema/0001_items.sql"
+    )
+    try write(
+        "SELECT id, name FROM items WHERE id = :id;\n",
+        to: "Sources/App/Queries/get_item.sql"
+    )
+    try write(
+        """
+        import GRDB
+
+        func use(_ db: Database) throws -> String? {
+            try GetItem.run(db, .init(id: 1))?.name
+        }
+        """,
+        to: "Sources/App/Use.swift"
+    )
+    let sources = try sourceListing()
+
+    try expect("a clean build generates and compiles the queries") {
+        $0.succeeded && $0.regenerated
+    }
+    let first = try generated()
+    try expect("an unchanged build does not run the generator") {
+        $0.succeeded && !$0.regenerated
+    }
+
+    try write(
+        "SELECT id, name, note FROM items WHERE id = :id;\n",
+        to: "Sources/App/Queries/get_item.sql"
+    )
+    try write(
+        """
+        import GRDB
+
+        func use(_ db: Database) throws -> String? {
+            try GetItem.run(db, .init(id: 1))?.note
+        }
+        """,
+        to: "Sources/App/Use.swift"
+    )
+    try expect("editing a query regenerates its types") { $0.succeeded && $0.regenerated }
+    guard try generated() != first, try generated().contains("let note: Swift.String?") else {
+        throw Failure(description: "the edited query's column is missing")
+    }
+
+    try write(
+        "ALTER TABLE items ADD COLUMN rank INTEGER NOT NULL DEFAULT 0;\n",
+        to: "Sources/App/Schema/0002_rank.sql"
+    )
+    try write(
+        "SELECT id, rank FROM items ORDER BY rank;\n",
+        to: "Sources/App/Queries/rank_items.sql"
+    )
+    try write(
+        """
+        import GRDB
+
+        func use(_ db: Database) throws -> [Int64] {
+            try RankItems.run(db).map(\\.rank)
+        }
+        """,
+        to: "Sources/App/Use.swift"
+    )
+    try expect("a new migration and a new query are picked up") { $0.succeeded && $0.regenerated }
+
+    try write("SELECT id, nope\nFROM items;\n", to: "Sources/App/Queries/rank_items.sql")
+    try expect("invalid SQL fails the build at its line and column") {
+        !$0.succeeded && $0.output.contains("rank_items.sql:1:12: error: no such column: nope")
+    }
+
+    try write(
+        "SELECT id, rank FROM items ORDER BY rank;\n",
+        to: "Sources/App/Queries/rank_items.sql"
+    )
+    try write(
+        "SELECT json_extract(note, '$.a') AS a FROM items;\n",
+        to: "Sources/App/Queries/extract.sql"
+    )
+    try expect("a type with no Swift mapping fails the build and asks for a cast") {
+        !$0.succeeded
+            && $0.output.contains("extract.sql:1:1: error: column a has no type SQLite can tell")
+    }
+
+    try remove("Sources/App/Queries/extract.sql")
+    try write("SELECT id FROM items;\n", to: "Sources/App/Queries/admin/get-item.sql")
+    try expect("two queries named alike fail the build") {
+        !$0.succeeded && $0.output.contains("both become the Swift type GetItem")
+    }
+
+    try remove("Sources/App/Queries/admin")
+    try write("CREATE TABLE broken (x TEXT,, y);\n", to: "Sources/App/Schema/0003_broken.sql")
+    try expect("an invalid schema file fails the build at its line and column") {
+        !$0.succeeded && $0.output.contains("0003_broken.sql:1:29: error: near \",\": syntax error")
+    }
+
+    try remove("Sources/App/Schema/0003_broken.sql")
+    try expect("fixing the inputs builds again") { $0.succeeded && $0.regenerated }
+
+    try buildForIOS()
+
+    let added = Set(try sourceListing()).subtracting(sources)
+    guard added == ["Schema/0002_rank.sql", "Queries/rank_items.sql"] else {
+        throw Failure(description: "the build wrote into the target's sources: \(added.sorted())")
+    }
+    checks += 1
+    print("verify-plugin: the build wrote nothing into the target's sources")
+
+    try remove("Sources/App/reylo.json")
+    try expect("a target without reylo.json is told what to add") {
+        !$0.succeeded && $0.output.contains("has no reylo.json")
+    }
+
+    try write(#"{"schema": ["Schema"], "queries": ["Queries"]}"#, to: "Sources/App/reylo.json")
+    let manifest = try String(contentsOf: package.appending(path: "Package.swift"), encoding: .utf8)
+    try write(
+        manifest.replacingOccurrences(
+            of: #".product(name: "Reylo", package: "swift-reylo"),"#,
+            with: ""
+        ),
+        to: "Package.swift"
+    )
+    try expect("a target without the Reylo dependency is told to add it") {
+        !$0.succeeded && $0.output.contains("must depend on the Reylo product of swift-reylo")
+    }
+}
+
+do {
+    try verify()
+    try? files.removeItem(at: scratch)
+    print("verify-plugin: \(checks) checks passed")
+} catch {
+    FileHandle.standardError.write(
+        Data("verify-plugin: \(error)\nverify-plugin: kept \(package.path)\n".utf8)
+    )
+    exit(1)
+}

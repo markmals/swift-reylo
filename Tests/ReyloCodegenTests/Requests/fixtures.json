@@ -1,0 +1,1793 @@
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "generate",
+    "params": {
+        "version": "0.13.0",
+        "dialect": {
+            "name": "sqlite",
+            "version": "3.53.4"
+        },
+        "root": "/fixture",
+        "scoped": true,
+        "queries": [
+            {
+                "file": "Queries/create_note.sql",
+                "raw": "INSERT INTO notes (id, owner_id, title, body, created_at, updated_at)\nVALUES (:id, :owner_id, :title, :body, :now::integer, :now::integer)\nRETURNING id, title, body, created_at, updated_at;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "INSERT INTO notes (id, owner_id, title, body, created_at, updated_at)\nVALUES (?, ?, ?, ?, CAST(? AS INTEGER), CAST(? AS INTEGER))\nRETURNING id, title, body, created_at, updated_at;\n",
+                    "binds": [
+                        "id",
+                        "owner_id",
+                        "title",
+                        "body",
+                        "now",
+                        "now"
+                    ],
+                    "kind": "insert",
+                    "params": [
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "title",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "body",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "now",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "title",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "body",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "created_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "updated_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "write",
+                            "user": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "INSERT INTO notes (id, owner_id, title, body, created_at, updated_at)\nVALUES (",
+                        ", ",
+                        ", ",
+                        ", ",
+                        ", CAST(",
+                        " AS INTEGER), CAST(",
+                        " AS INTEGER))\nRETURNING id, title, body, created_at, updated_at;\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        },
+                        {
+                            "index": 2,
+                            "token": "?"
+                        },
+                        {
+                            "index": 3,
+                            "token": "?"
+                        },
+                        {
+                            "index": 4,
+                            "token": "?"
+                        },
+                        {
+                            "index": 4,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        4
+                    ]
+                }
+            },
+            {
+                "file": "Queries/delete_note.sql",
+                "raw": "DELETE FROM notes\nWHERE owner_id = :owner_id AND id = :id\nRETURNING id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "DELETE FROM notes\nWHERE owner_id = ? AND id = ?\nRETURNING id;\n",
+                    "kind": "delete",
+                    "params": [
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "at_most_one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                },
+                                "nullable": true
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "write",
+                            "user": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "DELETE FROM notes\nWHERE owner_id = ",
+                        " AND id = ",
+                        "\nRETURNING id;\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "file": "Queries/delete_tight.sql",
+                "raw": "DELETE FROM tight WHERE id = :id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "DELETE FROM tight WHERE id = ?;\n",
+                    "kind": "delete",
+                    "params": [
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "none",
+                        "columns": []
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "tight": "write"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "DELETE FROM tight WHERE id = ",
+                        ";\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0
+                    ]
+                }
+            },
+            {
+                "file": "Queries/get_loose.sql",
+                "raw": "-- Every column of one row, so a test can store values SQLite accepts but the types do not.\nSELECT id, label, note, count, ratio, payload, flag, big, code\nFROM loose\nWHERE id = :id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "-- Every column of one row, so a test can store values SQLite accepts but the types do not.\nSELECT id, label, note, count, ratio, payload, flag, big, code\nFROM loose\nWHERE id = ?;\n",
+                    "kind": "select",
+                    "comment": "Every column of one row, so a test can store values SQLite accepts but the types do not.",
+                    "params": [
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "at_most_one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64,
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "label",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "note",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "count",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "ratio",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "REAL"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "payload",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "BLOB"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "flag",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "BOOLEAN"
+                                }
+                            },
+                            {
+                                "name": "big",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "BIGINT"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "code",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "VARCHAR(10)"
+                                },
+                                "nullable": true
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "loose": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "-- Every column of one row, so a test can store values SQLite accepts but the types do not.\nSELECT id, label, note, count, ratio, payload, flag, big, code\nFROM loose\nWHERE id = ",
+                        ";\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0
+                    ]
+                }
+            },
+            {
+                "file": "Queries/get_note.sql",
+                "raw": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = :owner_id AND id = :id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ? AND id = ?;\n",
+                    "kind": "select",
+                    "params": [
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "at_most_one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "title",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "body",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "created_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "updated_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ",
+                        " AND id = ",
+                        ";\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "file": "Queries/insert_loose.sql",
+                "raw": "-- SQLite has no boolean storage class, so `flag` binds the integer 0 or 1.\nINSERT INTO loose (label, note, count, ratio, payload, flag, big, code)\nVALUES (:label, :note, :count, :ratio, :payload, :flag::integer, :big, :code)\nRETURNING id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "-- SQLite has no boolean storage class, so `flag` binds the integer 0 or 1.\nINSERT INTO loose (label, note, count, ratio, payload, flag, big, code)\nVALUES (?, ?, ?, ?, ?, CAST(? AS INTEGER), ?, ?)\nRETURNING id;\n",
+                    "kind": "insert",
+                    "comment": "SQLite has no boolean storage class, so `flag` binds the integer 0 or 1.",
+                    "params": [
+                        {
+                            "name": "label",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "note",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "count",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "ratio",
+                            "type": {
+                                "kind": "float",
+                                "exponent_bits": 11,
+                                "mantissa_bits": 52,
+                                "infinity": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "payload",
+                            "type": {
+                                "kind": "bytes"
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "flag",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        },
+                        {
+                            "name": "big",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64,
+                                "label": "BIGINT"
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "code",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            },
+                            "nullable": true
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64,
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "loose": "write"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "-- SQLite has no boolean storage class, so `flag` binds the integer 0 or 1.\nINSERT INTO loose (label, note, count, ratio, payload, flag, big, code)\nVALUES (",
+                        ", ",
+                        ", ",
+                        ", ",
+                        ", ",
+                        ", CAST(",
+                        " AS INTEGER), ",
+                        ", ",
+                        ")\nRETURNING id;\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        },
+                        {
+                            "index": 2,
+                            "token": "?"
+                        },
+                        {
+                            "index": 3,
+                            "token": "?"
+                        },
+                        {
+                            "index": 4,
+                            "token": "?"
+                        },
+                        {
+                            "index": 5,
+                            "token": "?"
+                        },
+                        {
+                            "index": 6,
+                            "token": "?"
+                        },
+                        {
+                            "index": 7,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7
+                    ]
+                }
+            },
+            {
+                "file": "Queries/insert_tight.sql",
+                "raw": "INSERT INTO tight (label, count, ratio, payload)\nVALUES (:label, :count, :ratio, :payload);\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "INSERT INTO tight (label, count, ratio, payload)\nVALUES (?, ?, ?, ?);\n",
+                    "kind": "insert",
+                    "params": [
+                        {
+                            "name": "label",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "count",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "ratio",
+                            "type": {
+                                "kind": "float",
+                                "exponent_bits": 11,
+                                "mantissa_bits": 52,
+                                "infinity": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "payload",
+                            "type": {
+                                "kind": "bytes"
+                            },
+                            "nullable": true
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "none",
+                        "columns": []
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "tight": "write"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "INSERT INTO tight (label, count, ratio, payload)\nVALUES (",
+                        ", ",
+                        ", ",
+                        ", ",
+                        ");\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        },
+                        {
+                            "index": 2,
+                            "token": "?"
+                        },
+                        {
+                            "index": 3,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1,
+                        2,
+                        3
+                    ]
+                }
+            },
+            {
+                "file": "Queries/list_notes.sql",
+                "raw": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = :owner_id\nORDER BY id DESC\nLIMIT :page_size::integer;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ?\nORDER BY id DESC\nLIMIT CAST(? AS INTEGER);\n",
+                    "kind": "select",
+                    "params": [
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "page_size",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "many",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "title",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "body",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "created_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "updated_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ",
+                        "\nORDER BY id DESC\nLIMIT CAST(",
+                        " AS INTEGER);\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1
+                    ]
+                }
+            },
+            {
+                "file": "Queries/list_notes_before.sql",
+                "raw": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = :owner_id AND id < :before_id\nORDER BY id DESC\nLIMIT :page_size::integer;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ? AND id < ?\nORDER BY id DESC\nLIMIT CAST(? AS INTEGER);\n",
+                    "kind": "select",
+                    "params": [
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "before_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "page_size",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "many",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "title",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "body",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "created_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "updated_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "SELECT id, title, body, created_at, updated_at\nFROM notes\nWHERE owner_id = ",
+                        " AND id < ",
+                        "\nORDER BY id DESC\nLIMIT CAST(",
+                        " AS INTEGER);\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        },
+                        {
+                            "index": 2,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1,
+                        2
+                    ]
+                }
+            },
+            {
+                "file": "Queries/list_tight.sql",
+                "raw": "SELECT * FROM tight ORDER BY id;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "SELECT * FROM tight ORDER BY id;\n",
+                    "kind": "select",
+                    "params": [],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "many",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64,
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "label",
+                                "type": {
+                                    "kind": "string",
+                                    "encoding": "UTF-8",
+                                    "ill_formed": true,
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "count",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64,
+                                    "label": "INTEGER"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "ratio",
+                                "type": {
+                                    "kind": "float",
+                                    "exponent_bits": 11,
+                                    "mantissa_bits": 52,
+                                    "infinity": true,
+                                    "label": "REAL"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "payload",
+                                "type": {
+                                    "kind": "bytes",
+                                    "label": "BLOB"
+                                },
+                                "nullable": true
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "tight": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "SELECT * FROM tight ORDER BY id;\n"
+                    ],
+                    "slots": []
+                },
+                "bind": {
+                    "by": "position",
+                    "order": []
+                }
+            },
+            {
+                "file": "Queries/summarize_tight.sql",
+                "raw": "SELECT count(*) AS total,\n    sum(count) AS sum_count,\n    avg(ratio) AS mean_ratio,\n    max(label) AS last_label,\n    count(*) > 0 AS has_rows\nFROM tight;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "SELECT count(*) AS total,\n    sum(count) AS sum_count,\n    avg(ratio) AS mean_ratio,\n    max(label) AS last_label,\n    count(*) > 0 AS has_rows\nFROM tight;\n",
+                    "kind": "select",
+                    "params": [],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "one",
+                        "columns": [
+                            {
+                                "name": "total",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64
+                                }
+                            },
+                            {
+                                "name": "sum_count",
+                                "type": {
+                                    "kind": "integer",
+                                    "bits": 64
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "mean_ratio",
+                                "type": {
+                                    "kind": "float",
+                                    "exponent_bits": 11,
+                                    "mantissa_bits": 52,
+                                    "infinity": true
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "last_label",
+                                "type": {
+                                    "kind": "string",
+                                    "encoding": "UTF-8",
+                                    "ill_formed": true
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "has_rows",
+                                "type": {
+                                    "kind": "boolean"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "tight": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "SELECT count(*) AS total,\n    sum(count) AS sum_count,\n    avg(ratio) AS mean_ratio,\n    max(label) AS last_label,\n    count(*) > 0 AS has_rows\nFROM tight;\n"
+                    ],
+                    "slots": []
+                },
+                "bind": {
+                    "by": "position",
+                    "order": []
+                }
+            },
+            {
+                "file": "Queries/update_note.sql",
+                "raw": "UPDATE notes\nSET title = coalesce(:title::nullable(text), title),\n    body = coalesce(:body::nullable(text), body),\n    updated_at = :now::integer\nWHERE owner_id = :owner_id AND id = :id\nRETURNING id, title, body, created_at, updated_at;\n",
+                "descriptor": {
+                    "$schema": "https://reylo.dev/typedefs/preview.json",
+                    "dialect": {
+                        "name": "sqlite",
+                        "version": "3.53.4"
+                    },
+                    "sql": "UPDATE notes\nSET title = coalesce(CAST(? AS TEXT), title),\n    body = coalesce(CAST(? AS TEXT), body),\n    updated_at = CAST(? AS INTEGER)\nWHERE owner_id = ? AND id = ?\nRETURNING id, title, body, created_at, updated_at;\n",
+                    "kind": "update",
+                    "params": [
+                        {
+                            "name": "title",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "body",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            },
+                            "nullable": true
+                        },
+                        {
+                            "name": "now",
+                            "type": {
+                                "kind": "integer",
+                                "bits": 64
+                            }
+                        },
+                        {
+                            "name": "owner_id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        },
+                        {
+                            "name": "id",
+                            "type": {
+                                "kind": "string",
+                                "encoding": "UTF-8",
+                                "ill_formed": true
+                            }
+                        }
+                    ],
+                    "result": {
+                        "kind": "table",
+                        "cardinality": "at_most_one",
+                        "columns": [
+                            {
+                                "name": "id",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                },
+                                "nullable": true
+                            },
+                            {
+                                "name": "title",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "body",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "TEXT"
+                                }
+                            },
+                            {
+                                "name": "created_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            },
+                            {
+                                "name": "updated_at",
+                                "type": {
+                                    "kind": "union",
+                                    "members": [
+                                        {
+                                            "kind": "integer",
+                                            "bits": 64
+                                        },
+                                        {
+                                            "kind": "float",
+                                            "exponent_bits": 11,
+                                            "mantissa_bits": 52,
+                                            "infinity": true
+                                        },
+                                        {
+                                            "kind": "string",
+                                            "encoding": "UTF-8",
+                                            "ill_formed": true
+                                        },
+                                        {
+                                            "kind": "bytes"
+                                        }
+                                    ],
+                                    "label": "INTEGER"
+                                }
+                            }
+                        ]
+                    },
+                    "capabilities": {
+                        "tables": {
+                            "notes": "write",
+                            "user": "read"
+                        }
+                    },
+                    "diagnostics": []
+                },
+                "text": {
+                    "strings": [
+                        "UPDATE notes\nSET title = coalesce(CAST(",
+                        " AS TEXT), title),\n    body = coalesce(CAST(",
+                        " AS TEXT), body),\n    updated_at = CAST(",
+                        " AS INTEGER)\nWHERE owner_id = ",
+                        " AND id = ",
+                        "\nRETURNING id, title, body, created_at, updated_at;\n"
+                    ],
+                    "slots": [
+                        {
+                            "index": 0,
+                            "token": "?"
+                        },
+                        {
+                            "index": 1,
+                            "token": "?"
+                        },
+                        {
+                            "index": 2,
+                            "token": "?"
+                        },
+                        {
+                            "index": 3,
+                            "token": "?"
+                        },
+                        {
+                            "index": 4,
+                            "token": "?"
+                        }
+                    ]
+                },
+                "bind": {
+                    "by": "position",
+                    "order": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                    ]
+                }
+            }
+        ]
+    }
+}

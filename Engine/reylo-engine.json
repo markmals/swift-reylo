@@ -1,0 +1,39 @@
+{
+    "version": "0.13.0",
+    "release": "https://github.com/reylosql/reylo/releases/tag/v0.13.0",
+    "variants": [
+        {
+            "url": "https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-darwin-arm64.tar.gz",
+            "sha256": "ea0f016782ba190dd7ff3e34af8c2b99bbec06ce01bd08eaca35a39194339675",
+            "executableSHA256": "df396f6f088ea388c35f8f1c266db2956a72b83e90eabcc7b3130f74aab61c67",
+            "directory": "reylo-0.13.0-macos-arm64",
+            "triples": ["arm64-apple-macosx"]
+        },
+        {
+            "url": "https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-darwin-x64.tar.gz",
+            "sha256": "774707098bec3481afae73628d4051fa0c25f49dc497652b6e67e1b31dc6e2e5",
+            "executableSHA256": "e9dc1a4ffe466150cabba22579d6bc7c21e9656b1a82e4e40d9b3cc354f5dfa7",
+            "directory": "reylo-0.13.0-macos-x86_64",
+            "triples": ["x86_64-apple-macosx"]
+        },
+        {
+            "url": "https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-linux-arm64.tar.gz",
+            "sha256": "5b656c61d9f8ed1198652c4759096bac7bad436e8eb72c55edce020a028d35cc",
+            "executableSHA256": "ded58916f363bbaf2c4ac40dc09aeb16d293bb1e2f003d8de570b95634164ba1",
+            "directory": "reylo-0.13.0-linux-aarch64",
+            "triples": ["aarch64-unknown-linux-gnu"]
+        },
+        {
+            "url": "https://github.com/reylosql/reylo/releases/download/v0.13.0/reylo-linux-x64.tar.gz",
+            "sha256": "9f0c5388d8f45544110d776186dc9bdedb5301339974696b5077c3c8790127a9",
+            "executableSHA256": "85c790b413a189b400f8426b37ee23ff86a643a4b607cea53c43111598f0d62c",
+            "directory": "reylo-0.13.0-linux-x86_64",
+            "triples": ["x86_64-unknown-linux-gnu"]
+        }
+    ],
+    "notices": {
+        "LICENSE": "c4a29d986bb728a959358e18d51de924920ef876b7c91f471fe0efbf6ae76ad4",
+        "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "31c0fcb4f0e5ac582fefb2b407dbe1cd17a038710097e63d7ad162bb77acf3b0"
+    }
+}

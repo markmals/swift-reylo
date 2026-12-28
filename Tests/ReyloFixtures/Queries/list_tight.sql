@@ -1,0 +1,1 @@
+SELECT * FROM tight ORDER BY id;

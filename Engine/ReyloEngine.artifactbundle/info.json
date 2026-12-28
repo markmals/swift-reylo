@@ -1,0 +1,27 @@
+{
+    "schemaVersion": "1.0",
+    "artifacts": {
+        "reylo": {
+            "version": "0.13.0",
+            "type": "executable",
+            "variants": [
+                {
+                    "path": "reylo-0.13.0-macos-arm64/reylo",
+                    "supportedTriples": ["arm64-apple-macosx"]
+                },
+                {
+                    "path": "reylo-0.13.0-macos-x86_64/reylo",
+                    "supportedTriples": ["x86_64-apple-macosx"]
+                },
+                {
+                    "path": "reylo-0.13.0-linux-aarch64/reylo",
+                    "supportedTriples": ["aarch64-unknown-linux-gnu"]
+                },
+                {
+                    "path": "reylo-0.13.0-linux-x86_64/reylo",
+                    "supportedTriples": ["x86_64-unknown-linux-gnu"]
+                }
+            ]
+        }
+    }
+}
