@@ -10,7 +10,7 @@ status: accepted
 
 `ReyloPlugin` runs `reylo generate` at build time. Reylo ships its analysis engine as a native `reylo` executable: in the npm package's per-platform optional dependencies (`@reylosql/engine-<platform>`), run through a Node launcher, and as `reylo-<platform>.tar.gz` assets of each GitHub release, with a `SHA256SUMS` file. The executable in the npm package and the one in the release asset are the same bytes (checked for darwin-arm64 0.13.0: SHA-256 `df396f6f…`).
 
-A consumer must not need npm, Node, or a globally installed CLI, and a build may not use the network, so the plugin needs the executable from SwiftPM itself. SwiftPM delivers a host tool to a plugin as an artifact bundle in a binary target, either by URL (a zip it downloads and checks against a checksum in the manifest) or by path inside the package. Reylo publishes no artifact bundle, and this project publishes nothing yet, so there is no URL to name.
+A consumer must not need npm, Node, or a globally installed CLI, and a build may not use the network, so the plugin needs the executable from SwiftPM itself. SwiftPM delivers a host tool to a plugin as an artifact bundle in a binary target, either by URL (a zip it downloads and checks against a checksum in the manifest) or by path inside the package. Neither Reylo nor this project publishes an artifact bundle, so there is no URL to name.
 
 ## Decision
 

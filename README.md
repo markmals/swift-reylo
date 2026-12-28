@@ -127,3 +127,9 @@ docker run --rm --volume "$PWD:/package" --workdir /package swift:6.4.2-resolute
 Every pull request carries a change file (`workbench change-files create`) or a `Release-Note: none` trailer. On `main`, Knope keeps a release pull request open with the next version and changelog entry. Merging it runs `mise run check` and the Linux tests on the merged commit, then publishes a GitHub release and tags `v<version>`, which is what SwiftPM resolves. See `CHANGELOG.md` for released versions.
 
 The first release is 0.1.0, whatever its change files say: until a release reaches the repository variable `RELEASE_VERSION` (0.1.0 when unset), the Prepare release workflow uses that variable as the next version. Set it to `1.0.0` to declare a stable release.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+The Reylo engine in `Engine/ReyloEngine.artifactbundle/` is Reylo's own release, redistributed unmodified under its own notices: the `LICENSE`, `LICENSE-APACHE`, and `NOTICE.md` beside the binaries.
