@@ -10,7 +10,7 @@ let package = Package(
     name: "swift-reylo-consumer",
     platforms: [.iOS(.v17), .macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/markmals/swift-reylo.git", from: "0.1.0"),
+        .package(url: "https://github.com/proj-theseus/swift-reylo.git", from: "0.1.0"),
         // A range, not `from:`, so Knope finds exactly one `from:` in this file: swift-reylo's.
         .package(url: "https://github.com/groue/GRDB.swift.git", "7.12.1"..<"8.0.0"),
     ],
